@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MathGame.GamePage"
+             Title="Desafio Matemático">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Label x:Name="lbProgresso" Text="Questão 1 de 10" FontSize="16" HorizontalOptions="Center"/>
+            <ProgressBar x:Name="pbProgresso" Progress="0" ProgressColor="DarkBlue"/>
+
+            <Label x:Name="lbPontuacao" Text="Pontuação: 0" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center"/>
+
+            <Label x:Name="lbTempo" Text="30s" FontSize="16" HorizontalOptions="Center"/>
+            <ProgressBar x:Name="pbTempo" Progress="1" ProgressColor="Green"/>
+
+            <Image Source="mathlogo.png" Aspect="AspectFit" HeightRequest="70" HorizontalOptions="Center"/>
+
+            <HorizontalStackLayout Spacing="14" HorizontalOptions="Center">
+                <Label x:Name="lbOperando1" FontSize="36" FontAttributes="Bold"/>
+                <Label x:Name="lbOperador" FontSize="36" FontAttributes="Bold"/>
+                <Label x:Name="lbOperando2" FontSize="36" FontAttributes="Bold"/>
+                <Label Text="=" FontSize="36" FontAttributes="Bold"/>
+            </HorizontalStackLayout>
+
+            <Entry x:Name="entryResposta"
+                   Placeholder="Digite sua resposta"
+                   Keyboard="Numeric"
+                   HorizontalTextAlignment="Center"
+                   TextChanged="OnRespostaTextChanged"/>
+
+            <Button x:Name="btConfirmar" Text="Confirmar" Clicked="OnConfirmarClicked"/>
+
+            <VerticalStackLayout x:Name="painelFeedback" IsVisible="False" HorizontalOptions="Center" Spacing="6">
+                <Image x:Name="imgFeedback" HeightRequest="60"/>
+                <Label x:Name="lbFeedback" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+
+            <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+                <Label x:Name="lbAcertos" Text="Acertos: 0"/>
+                <Label x:Name="lbErros" Text="Erros: 0"/>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
